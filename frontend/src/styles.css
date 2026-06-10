@@ -286,6 +286,20 @@
     .pillar h5 { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.2rem; }
     .pillar p  { font-size: 0.87rem; color: var(--tierra-s); margin: 0; }
 
+        .quienes-img-wrap {
+          position: relative;
+          overflow: hidden;
+          border-radius: 20px;
+        }
+    
+        .quienes-img {
+          width: 100%;
+          height: 500px;
+          object-fit: cover;
+          display: block;
+          border-radius: 10px;
+        }
+
     /* ── ACTIVIDADES ── */
     .actividad-card {
       background: #fff;
@@ -392,6 +406,7 @@
       color: var(--naranja);
       margin-bottom: 0.2rem;
     }
+        
 
 
     /* ── CTA FINAL ── */
