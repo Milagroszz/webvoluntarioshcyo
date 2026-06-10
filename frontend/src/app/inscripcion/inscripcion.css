@@ -1,0 +1,88 @@
+.inscripcion-page {
+  min-height: 100vh;
+  background: var(--crema);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+}
+
+.inscripcion-card {
+  width: 100%;
+  max-width: 560px;
+  background: #fff;
+  border-radius: 22px;
+  padding: 2.2rem;
+  box-shadow: 0 18px 45px rgba(61, 42, 30, 0.14);
+}
+
+.back-home {
+  color: var(--naranja);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.inscripcion-header {
+  text-align: center;
+  margin: 1.2rem 0 2rem;
+}
+
+.icono {
+  font-size: 2.8rem;
+}
+
+.inscripcion-header h1 {
+  font-family: 'Fraunces', serif;
+  color: var(--tierra);
+}
+
+.inscripcion-header p {
+  color: var(--tierra-s);
+  font-size: 0.92rem;
+}
+
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 600;
+  color: var(--tierra);
+  margin-bottom: 0.4rem;
+  font-size: 0.9rem;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  border: 1px solid rgba(61, 42, 30, 0.18);
+  border-radius: 10px;
+  padding: 0.8rem 0.9rem;
+  font-size: 0.95rem;
+  outline: none;
+  background: #fff;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--naranja);
+}
+
+.btn-inscripcion {
+  width: 100%;
+  background: var(--naranja);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 0.9rem;
+  font-weight: 700;
+  margin-top: 0.5rem;
+}
+
+.btn-inscripcion:hover {
+  background: var(--naranja-s);
+}
