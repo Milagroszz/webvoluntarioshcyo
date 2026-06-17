@@ -8,50 +8,60 @@
       <p>Regístrate como voluntario para apoyar a Emilia Rescata.</p>
     </div>
 
-    <form>
+    <form (ngSubmit)="registrar()">
       <div class="form-row">
         <div class="form-group">
           <label>Nombres</label>
-          <input type="text" placeholder="Tus nombres">
+          <input type="text" placeholder="Tus nombres" [(ngModel)]="usuario.nombres" name="nombres" required>
         </div>
 
         <div class="form-group">
           <label>Apellidos</label>
-          <input type="text" placeholder="Tus apellidos">
+          <input type="text" placeholder="Tus apellidos" [(ngModel)]="usuario.apellidos" name="apellidos" required>
         </div>
       </div>
 
       <div class="form-group">
         <label>Correo electrónico</label>
-        <input type="email" placeholder="correo@ejemplo.com">
+        <input type="email" placeholder="correo@ejemplo.com" [(ngModel)]="usuario.correo" name="correo" required>
       </div>
 
       <div class="form-group">
         <label>Teléfono</label>
-        <input type="tel" placeholder="987 654 321">
+        <input type="tel" placeholder="987 654 321" [(ngModel)]="usuario.telefono" name="telefono" required>
       </div>
 
       <div class="form-group">
         <label>Tipo de apoyo</label>
-        <select>
-          <option value="">Selecciona una opción</option>
-          <option>Voluntariado</option>
-          <option>Donación de comida</option>
+        <select
+          [(ngModel)]="usuario.tipo_apoyo"
+          name="tipo_apoyo"
+        required>
+
+        <option value="">Selecciona una opción</option>
+        <option value="Voluntariado">Voluntariado</option>
+        <option value="Donación de comida">Donación de comida</option>
 
         </select>
       </div>
 
       <div class="form-group">
         <label>Contraseña</label>
-        <input type="password" placeholder="Crea una contraseña">
+        <input type="password" placeholder="Crea una contraseña" [(ngModel)]="usuario.password" name="password" required>
       </div>
 
       <button type="submit" class="btn-registro">Registrarme</button>
 
-      <p class="login-text">
-        ¿Ya tienes cuenta?
-        <a routerLink="/login">Inicia sesión</a>
-      </p>
+      <p
+  *ngIf="mensaje"
+  style="color: green; margin-top:15px; text-align:center;">
+  {{ mensaje }}
+</p>
+<p class="login-text">
+  ¿Ya tienes cuenta?
+  <a routerLink="/login">Inicia sesión</a>
+</p>
+
     </form>
   </div>
 </section>

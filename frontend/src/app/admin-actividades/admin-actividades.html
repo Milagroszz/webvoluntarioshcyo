@@ -26,13 +26,15 @@
           <label>Cupos</label>
           <input type="number" [(ngModel)]="nuevaActividad.cupos" name="cupos">
         </div>
-
-    
       </div>
 
       <button type="submit" class="btn-guardar">
         {{ editando ? 'Actualizar actividad' : 'Agregar actividad' }}
       </button>
+
+      <p *ngIf="mensaje" style="text-align:center; margin-top:15px; color:green;">
+        {{ mensaje }}
+      </p>
     </form>
 
     <div class="tabla-wrapper">
@@ -48,14 +50,14 @@
         </thead>
 
         <tbody>
-          <tr *ngFor="let actividad of actividades; let i = index">
+          <tr *ngFor="let actividad of actividades">
             <td>{{ actividad.nombre }}</td>
             <td>{{ actividad.fecha }}</td>
             <td>{{ actividad.hora }}</td>
             <td>{{ actividad.cupos }}</td>
             <td>
-              <button class="btn-editar" type="button" (click)="editarActividad(i)">Editar</button>
-              <button class="btn-eliminar" type="button" (click)="eliminarActividad(i)">Eliminar</button>
+              <button class="btn-editar" type="button" (click)="editarActividad(actividad)">Editar</button>
+              <button class="btn-eliminar" type="button" (click)="eliminarActividad(actividad.id)">Eliminar</button>
             </td>
           </tr>
         </tbody>

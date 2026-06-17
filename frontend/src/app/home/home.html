@@ -7,7 +7,13 @@
     <a href="#actividades">Actividades</a>
     <a href="#ayudar">Cómo ayudar</a>
     <a href="#quienes">Nosotros</a>
-    <a routerLink="/login" class="btn-nav">Iniciar sesión</a>
+    <a *ngIf="!usuario" routerLink="/login" class="btn-nav">
+  Iniciar sesión
+</a>
+
+<a *ngIf="usuario" href="#" class="btn-nav" (click)="cerrarSesion()">
+  Cerrar sesión
+</a>
   </div>
 </nav>
 
@@ -201,16 +207,6 @@
           <div class="ayuda-pct">35.3%</div>
           <h5>Difundir en redes</h5>
           <p>Comparte las campañas y actividades para llegar a más personas en Huancayo.</p>
-        </div>
-      </div>
-      <div class="col-md-6 col-lg-3">
-        <div class="ayuda-card">
-          <div class="ayuda-icon">
-            <i class="bi bi-megaphone-fill"></i>
-          </div>
-          <div class="ayuda-pct">52.9%</div>
-          <h5>Donar comida</h5>
-          <p>Ayuda con alimento para los más de 400 perros rescatados del albergue.</p>
         </div>
       </div>
     </div>

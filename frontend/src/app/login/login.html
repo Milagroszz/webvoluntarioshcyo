@@ -8,15 +8,15 @@
       <p>Accede para participar como voluntario en Emilia Rescata.</p>
     </div>
 
-    <form>
+    <form (ngSubmit)="ingresar()">
       <div class="form-group">
         <label>Correo electrónico</label>
-        <input type="email" placeholder="correo@ejemplo.com">
+        <input type="email" placeholder="correo@ejemplo.com" [(ngModel)]="correo" name="correo" required>
       </div>
 
       <div class="form-group">
         <label>Contraseña</label>
-        <input type="password" placeholder="Ingresa tu contraseña">
+        <input type="password" placeholder="Ingresa tu contraseña" [(ngModel)]="password" name="password" required>
       </div>
 
       <button type="submit" class="btn-login">Ingresar</button>
@@ -25,6 +25,9 @@
         ¿No tienes cuenta?
         <a routerLink="/registro">Regístrate aquí</a>
       </p>
+      <p *ngIf="mensaje" style="text-align:center; margin-top:15px; color:green;">
+  {{ mensaje }}
+</p>
     </form>
   </div>
 </section>
