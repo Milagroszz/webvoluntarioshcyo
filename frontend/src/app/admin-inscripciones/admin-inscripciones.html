@@ -1,0 +1,46 @@
+<section class="admin-page">
+  <div class="admin-container">
+    <a routerLink="/" class="back-home">← Volver al inicio</a>
+
+    <h1>Inscripciones recibidas</h1>
+    <p>Visualiza las personas inscritas en las actividades de Emilia Rescata.</p>
+
+    <div class="resumen-card">
+      <h2>{{ inscripciones.length }}</h2>
+      <span>Total de inscripciones</span>
+    </div>
+
+    <div class="tabla-wrapper">
+      <table>
+        <thead>
+  <tr>
+    <th>Nombre completo</th>
+    <th>Teléfono</th>
+    <th>Actividad</th>
+    <th>Disponibilidad</th>
+    <th>Mensaje</th>
+    <th>Acciones</th>
+  </tr>
+</thead>
+
+<tbody>
+  <tr *ngFor="let inscripcion of inscripciones">
+    <td>{{ inscripcion.nombre_completo }}</td>
+    <td>{{ inscripcion.telefono }}</td>
+    <td>{{ inscripcion.actividad }}</td>
+    <td>{{ inscripcion.disponibilidad }}</td>
+    <td>{{ inscripcion.mensaje }}</td>
+
+    <td>
+      <button
+        class="btn-eliminar"
+        (click)="eliminarInscripcion(inscripcion.id!)">
+        Eliminar
+      </button>
+    </td>
+  </tr>
+</tbody>
+      </table>
+    </div>
+  </div>
+</section>

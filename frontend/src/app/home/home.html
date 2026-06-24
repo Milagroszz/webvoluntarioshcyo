@@ -114,68 +114,43 @@
     </div>
   </div>
 </section>
-
 <!-- ACTIVIDADES -->
 <section id="actividades">
   <div class="container">
     <div class="text-center mb-5">
       <div class="section-label">Próximas actividades</div>
       <h2 class="section-title">Participa y haz la diferencia</h2>
-      <p class="section-desc mx-auto">Elige una actividad, inscríbete y coordina directamente con el equipo de Emilia Rescata.</p>
+      <p class="section-desc mx-auto">
+        Elige una actividad, inscríbete y coordina directamente con el equipo de Emilia Rescata.
+      </p>
     </div>
-    <div class="row gy-4">
-      <!-- Actividad 1 -->
-      <div class="col-md-4">
+
+    <div class="row gy-4" *ngIf="actividades.length > 0">
+      <div class="col-md-4" *ngFor="let actividad of actividades">
         <div class="actividad-card">
-          <div class="actividad-header" style="background:#FDF0E8;">🚑</div>
+          <div class="actividad-header" style="background:#FDF0E8;">🐾</div>
+
           <div class="actividad-body">
-            <span class="actividad-tag tag-rescate">Rescate</span>
-            <h5>Jornada de rescate callejero</h5>
-            <p>Recorrido por zonas de mercados y parques para identificar y rescatar animales en abandono.</p>
+            <span class="actividad-tag tag-rescate">Actividad</span>
+            <h5>{{ actividad.nombre }}</h5>
+            <p>Cupos disponibles: {{ actividad.cupos }}</p>
+
             <div class="actividad-meta">
-              <span><i class="bi bi-calendar3"></i> 15 Jun 2026</span>
-              <span><i class="bi bi-clock"></i> 8:00 am</span>
+              <span><i class="bi bi-calendar3"></i> {{ actividad.fecha }}</span>
+              <span><i class="bi bi-clock"></i> {{ actividad.hora }}</span>
             </div>
-            <a routerLink="/inscripcion" class="btn-actividad">Inscribirme</a>
-          </div>
-        </div>
-      </div>
-      <!-- Actividad 2 -->
-      <div class="col-md-4">
-        <div class="actividad-card">
-          <div class="actividad-header" style="background:#E8F4EC;">🏠</div>
-          <div class="actividad-body">
-            <span class="actividad-tag tag-adopcion">Adopción</span>
-            <h5>Feria de adopción responsable</h5>
-            <p>Evento abierto a la comunidad para promover la adopción de perros adultos y ancianos del albergue.</p>
-            <div class="actividad-meta">
-              <span><i class="bi bi-calendar3"></i> 22 Jun 2026</span>
-              <span><i class="bi bi-clock"></i> 10:00 am</span>
-            </div>
-            <a routerLink="/inscripcion" class="btn-actividad">Inscribirme</a>
-          </div>
-        </div>
-      </div>
-      <!-- Actividad 3 -->
-      <div class="col-md-4">
-        <div class="actividad-card">
-          <div class="actividad-header" style="background:#F0EDE8;">🍖</div>
-          <div class="actividad-body">
-            <span class="actividad-tag tag-jornada">Jornada</span>
-            <h5>Donacion de comidas</h5>
-            <p>Dona comida para los perros en el albergue.</p>
-            <div class="actividad-meta">
-              <span><i class="bi bi-calendar3"></i> 29 Jun 2026</span>
-              <span><i class="bi bi-clock"></i> 9:00 am</span>
-            </div>
+
             <a routerLink="/inscripcion" class="btn-actividad">Inscribirme</a>
           </div>
         </div>
       </div>
     </div>
+
+    <p *ngIf="actividades.length === 0" style="text-align:center;">
+      No hay actividades registradas por el momento.
+    </p>
   </div>
 </section>
-
 <!-- CÓMO AYUDAR -->
 <section class="ayuda-bg" id="ayudar">
   <div class="container">

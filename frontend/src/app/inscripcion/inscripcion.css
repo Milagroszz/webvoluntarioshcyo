@@ -86,3 +86,18 @@
 .btn-inscripcion:hover {
   background: var(--naranja-s);
 }
+
+.mensaje-inscripcion{
+  margin-top:15px;
+  padding:12px;
+  border-radius:8px;
+  text-align:center;
+  font-weight:600;
+  background:#d4edda;
+  color:#155724;
+}
+
+.mensaje-inscripcion.error{
+  background:#f8d7da;
+  color:#721c24;
+}

@@ -80,3 +80,14 @@ def crear_inscripcion(db: Session, inscripcion: schemas.InscripcionCreate):
 
 def listar_inscripciones(db: Session):
     return db.query(models.Inscripcion).all()
+
+def eliminar_inscripcion(db: Session, inscripcion_id: int):
+    inscripcion = db.query(models.Inscripcion).filter(
+        models.Inscripcion.id == inscripcion_id
+    ).first()
+
+    if inscripcion:
+        db.delete(inscripcion)
+        db.commit()
+
+    return {"mensaje": "Inscripción eliminada"}

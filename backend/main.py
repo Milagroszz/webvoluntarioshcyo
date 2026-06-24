@@ -72,23 +72,22 @@ def eliminar_actividad(actividad_id: int,
 # INSCRIPCIONES
 # ==========================
 
-@app.post("/inscripciones",
-          response_model=schemas.InscripcionResponse)
-def crear_inscripcion(inscripcion: schemas.InscripcionCreate,
-                      db: Session = Depends(get_db)):
+@app.post("/inscripciones", response_model=schemas.InscripcionResponse)
+def crear_inscripcion(
+    inscripcion: schemas.InscripcionCreate,
+    db: Session = Depends(get_db)
+):
     return crud.crear_inscripcion(db, inscripcion)
 
 
-@app.get("/inscripciones",
-         response_model=list[schemas.InscripcionResponse])
+@app.get("/inscripciones", response_model=list[schemas.InscripcionResponse])
 def listar_inscripciones(db: Session = Depends(get_db)):
     return crud.listar_inscripciones(db)
 
-@app.post("/login", response_model=schemas.UsuarioResponse)
-def login(datos: schemas.LoginRequest, db: Session = Depends(get_db)):
-    usuario = crud.login_usuario(db, datos.correo, datos.password)
 
-    if not usuario:
-        raise HTTPException(status_code=401, detail="Correo o contraseña incorrectos")
-
-    return usuario
+@app.delete("/inscripciones/{inscripcion_id}")
+def eliminar_inscripcion(
+    inscripcion_id: int,
+    db: Session = Depends(get_db)
+):
+    return crud.eliminar_inscripcion(db, inscripcion_id)

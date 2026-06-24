@@ -3,6 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
 export interface InscripcionRegistro {
+  id?: number;
   nombre_completo: string;
   telefono: string;
   actividad: string;
@@ -20,5 +21,12 @@ export class InscripcionService {
 
   crearInscripcion(inscripcion: InscripcionRegistro): Observable<any> {
     return this.http.post(`${this.apiUrl}/inscripciones`, inscripcion);
+  }
+  eliminarInscripcion(id: number): Observable<any> {
+  return this.http.delete(`${this.apiUrl}/inscripciones/${id}`);
+}
+
+  listarInscripciones(): Observable<InscripcionRegistro[]> {
+    return this.http.get<InscripcionRegistro[]>(`${this.apiUrl}/inscripciones`);
   }
 }
